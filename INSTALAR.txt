@@ -1,0 +1,55 @@
+============================================================
+  JOSELYN LESAN - Tienda de Zapatillas (Laravel + Vue)
+  Instrucciones de instalacion
+============================================================
+
+REQUISITOS
+  - XAMPP (Apache + MySQL) instalado
+  - PHP 8.3+ , Composer , Node.js y NPM
+
+PASOS
+  1) Descomprime esta carpeta dentro de:  C:\xampp\htdocs\
+     (que quede, por ejemplo:  C:\xampp\htdocs\zapatillas)
+
+  2) Enciende MySQL desde el panel de XAMPP.
+
+  3) Abre una terminal DENTRO de la carpeta del proyecto y ejecuta:
+
+        composer install
+        npm install
+
+  4) Crea la base de datos:
+     - Entra a  http://localhost/phpmyadmin
+     - Crea una base de datos llamada:  tienda_calzado
+
+  5) Si NO viene el archivo .env, copia ".env.example" a ".env" y ejecuta:
+        php artisan key:generate
+
+     (Si tu MySQL tiene contraseña, edita DB_PASSWORD en el archivo .env)
+
+  6) Carga las tablas y los datos de ejemplo:
+        php artisan migrate --seed
+        php artisan storage:link
+
+  7) Compila el frontend y levanta el servidor:
+        npm run build
+        php artisan serve --port=8090
+
+  8) Abre en el navegador:
+        http://localhost:8090
+
+  (Opcional) Pedidos de ejemplo con seguimiento:
+        php artisan db:seed --class=DemoPedidosSeeder
+
+------------------------------------------------------------
+USUARIOS DE PRUEBA
+------------------------------------------------------------
+  Admin   :  admin@zapatillas.pe    /  admin123
+  Cliente :  cliente@demo.pe        /  cliente123
+  VIP     :  vip@demo.pe            /  vip123
+
+  Panel de administracion:  http://localhost:8090/admin
+
+------------------------------------------------------------
+NOTA: la documentacion tecnica completa esta en GUIA_TECNICA.md
+============================================================
